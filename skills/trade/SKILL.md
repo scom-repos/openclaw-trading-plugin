@@ -11,7 +11,7 @@ description: Guide the user through creating a new trading agent. Use when the u
 1. Clarify the target market, symbol, mode, and strategy if the user did not provide them.
 2. For live agents, confirm the execution network and wallet setup that the backend needs.
 3. Call `prepare_agent_creation` to normalize the request and obtain the execution plan.
-4. Present a concise confirmation summary: agent name, pair, strategy, risk controls, initial capital, mode, and network.
+4. Present a concise confirmation summary: pair, strategy, risk controls, initial capital, mode, and network.
 5. Wait for explicit confirmation before calling `deploy_agent`.
 6. After deployment, present the created agent summary, final activation state, and any warnings returned by the backend.
 

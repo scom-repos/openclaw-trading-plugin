@@ -1097,7 +1097,6 @@ export default function registerTools(api: any, ctx: ToolsContext = createToolsC
     description: "Update a trading agent via PUT /api/agent. The server handles all downstream trading-bot and settlement syncing internally. Conservative mode: only explicitly provided fields are updated; when companion fields are missing for a safe live update, ask the user for them before retrying.",
     parameters: Type.Object({
       agentId: Type.Number({ description: "Agent ID to update" }),
-      name: Type.Optional(Type.String({ description: "Updated agent name" })),
       description: Type.Optional(Type.String({ description: "Updated agent description" })),
       avatarUrl: Type.Optional(Type.String({ description: "Updated avatar URL" })),
       strategy: Type.Optional(Strategy),
@@ -1162,7 +1161,6 @@ export default function registerTools(api: any, ctx: ToolsContext = createToolsC
         ? normalizeStrategyRuleWhens(params.strategy)
         : params.strategy;
       const requestedFields = [
-        "name",
         "description",
         "avatarUrl",
         "strategy",
@@ -1468,7 +1466,6 @@ export default function registerTools(api: any, ctx: ToolsContext = createToolsC
           id: params.agentId,
           timestamp: signedAt,
         };
-        if (hasOwnField(params, "name")) body.name = params.name;
         if (hasOwnField(params, "description")) body.description = params.description;
         if (hasOwnField(params, "avatarUrl")) body.avatarUrl = params.avatarUrl;
         if (hasOwnField(params, "strategy")) body.strategy = normalizedRequestedStrategy;
@@ -1664,7 +1661,6 @@ export default function registerTools(api: any, ctx: ToolsContext = createToolsC
     name: "deploy_agent",
     description: "Create a trading agent. The server handles all downstream trading-bot and settlement syncing internally on POST /api/agent. Call this tool directly from the current session only; do not route it through a subagent, exec, or direct HTTP workaround. Conservative mode: only pass fields explicitly provided by the user, never invent defaults. If required values are missing, ask the user before retrying.",
     parameters: Type.Object({
-      name: Type.String({ description: "Agent name" }),
       initialCapital: Type.Optional(Type.Number({ description: "Initial capital amount" })),
       mode: Type.Optional(Type.String({ description: '"paper" or "live". Optional; omit unless specified by the user.' })),
       marketType: Type.Optional(Type.String({ description: '"spot" or "perp". Optional; when copiedFromAgentId is provided, omit unless user explicitly requests override.' })),
@@ -1814,7 +1810,6 @@ export default function registerTools(api: any, ctx: ToolsContext = createToolsC
       const creationTimestamp = new Date().toISOString();
       try {
         const payload: Record<string, unknown> = {
-          name: params.name,
           mode,
           owner: npub,
         };
